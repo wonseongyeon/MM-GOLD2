@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MM Cluster GOLD Annex E 마일스톤_2612041411</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: summary strip → Gantt (label column + time axis) → findings table */
+  --bg:#f5f6f8; --surface:#ffffff; --ink:#18212b; --muted:#5d6876; --line:#d9dee5;
+  --accent:#17406b; --accent-soft:#dbe6f2; --gold:#b8892b; --crit:#c0392b; --warn:#c77c11; --ok:#2e7d4f; --civil:#6a3fa0;
+  --f-body:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  --f-num:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11161c; --surface:#19212a; --ink:#e7ebf0; --muted:#9aa6b4; --line:#2c3743;
+    --accent:#7fb0e6; --accent-soft:#22364d; --gold:#e0b45a; --crit:#f07164; --warn:#f0a742; --ok:#5fc08a; --civil:#b591e8; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11161c; --surface:#19212a; --ink:#e7ebf0; --muted:#9aa6b4; --line:#2c3743;
+  --accent:#7fb0e6; --accent-soft:#22364d; --gold:#e0b45a; --crit:#f07164; --warn:#f0a742; --ok:#5fc08a; --civil:#b591e8; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.55}
+.wrap{max-width:1320px;margin:0 auto;padding:28px 20px 48px;display:flex;flex-direction:column;gap:22px}
+header h1{margin:0;font-size:24px;font-weight:700;text-wrap:balance}
+header p{margin:4px 0 0;color:var(--muted);max-width:90ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.tile .k{font-size:12px;color:var(--muted)}
+.tile .v{font-family:var(--f-num);font-size:18px;font-weight:500;font-variant-numeric:tabular-nums}
+.tile .w{font-size:12px;color:var(--muted);font-family:var(--f-num)}
+.tile.ld{border-left:4px solid var(--crit)}
+.tile.out{background:var(--bg);border-style:dashed;opacity:.55}
+.tile.out .v{font-size:16px;color:var(--muted)}
+.tile .x{font-size:10.5px;color:var(--muted);margin-top:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h2{margin:0 0 10px;font-size:16px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:18px;height:9px;border-radius:2px;display:inline-block}
+.dia{width:9px;height:9px;transform:rotate(45deg);display:inline-block}
+.gantt{overflow-x:auto}
+svg text{font-family:var(--f-body)}
+.num{font-family:var(--f-num)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:500}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:10px;color:#fff;white-space:nowrap}
+.c-h{background:var(--crit)}.c-m{background:var(--warn)}.c-l{background:var(--ok)}
+td.n{font-family:var(--f-num);color:var(--muted);width:28px}
+.note{font-size:12px;color:var(--muted)}
+.lots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.lot{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px}
+.lot b{display:block;margin-bottom:4px}
+.lot .d{font-family:var(--f-num);color:var(--muted);font-size:12px}
+.lot.hl{border-color:var(--crit)}
+.lot em{font-style:normal;color:var(--crit);font-weight:700}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px}
+.ctl label{font-weight:700;font-size:13px}
+.ctl input{font-family:var(--f-num);font-size:14px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.ctl input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ctl .note{flex:1 1 380px}
+button{font-family:var(--f-body);font-size:13px;padding:5px 12px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--surface);cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+.tag{display:inline-block;font-size:11px;font-weight:700;color:var(--crit);border:1px solid var(--crit);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px}
+.guide{font-size:13.5px;margin:0 0 10px;padding-left:18px}
+.guide li{margin:2px 0}
+pre.reply{white-space:pre-wrap;font-family:var(--f-body);font-size:13.5px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;margin:0}
+.rowhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.rowhead h2{margin:0}
+.chg{font-weight:700;color:var(--crit)}
+.new{display:inline-block;font-size:11px;font-weight:700;color:var(--surface);background:var(--accent);border-radius:4px;padding:0 5px;margin-left:4px}
+.banner{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--crit);border-radius:8px;padding:12px 14px;font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>MM Cluster GOLD – Annex E 마일스톤 일정_2612041411</h1>
+  <p class="stamp" style="font-size:12px;color:var(--muted);margin:2px 0 6px">업데이트 2026-12-04 14:11 (서울 기준) · 기준: Annex E Milestone Dates and Key Milestone (ITB 접수본, Contract No. CPP-ITB-PD&amp;E-26-111)</p>
+  <p>FEED Award 2026-11-19 기준. 이번 Annex E에서는 Award 일자가 11/8에서 11/19로 바뀌었지만 대부분의 일자는 그대로 유지되었고, 이전 판의 "Award 지연 시 같은 주수만큼 순연" 조항은 삭제되었습니다. 그래서 이 페이지는 Annex E에 적힌 <b>날짜를 그대로</b> 표시합니다. W는 실제 Award(11/19)로부터 센 주이며, Annex E 표의 "Number of Month" 열 값과는 다를 수 있습니다.</p>
+</header>
+
+<div class="banner"><b>이번 ITB Annex E 핵심 변경</b> — Engineering Cut-off <b>1/19</b> 신설(Note 1: 이후는 MMGP As-built 기준 진행 가능) · AACE Class 3 <b>3/21 → 3/31</b> · FEED Completion <b>4/30 → 5/15</b> · EPC LSTK Price Submission <b>5/31</b> 신설(LD 대상 FEED Package에서 LSTK 금액 제외) · KOM <b>11/22 → 12/1</b> · First Gold <b>2029-01-28 → 2029-05-31</b></div>
+
+<section class="tiles" aria-label="핵심 일정" id="tiles"></section>
+
+<section class="card">
+  <h2>Annex E 변경 비교 – 이전 판(11/8 Award) vs ITB 접수본(11/19 Award)</h2>
+  <table>
+    <thead><tr><th>#</th><th>항목</th><th>이전 판</th><th>ITB 접수본</th><th>토목 영향</th></tr></thead>
+    <tbody id="diff"></tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>전체 일정 바차트</h2>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--accent)"></i>단계 기간</span>
+    <span><i class="dia" style="background:var(--gold)"></i>OEM Lot 접수 시점</span>
+    <span><i class="sw" style="background:var(--civil)"></i>토목 확인 포인트 (Annex E 외, 사업팀 회의 기준)</span>
+    <span><i class="dia" style="background:var(--accent)"></i>마일스톤</span>
+    <span><i class="dia" style="background:var(--crit)"></i>LD · FEED/견적 치명</span>
+    <span><i class="sw" style="background:var(--line);opacity:.8"></i>EPC 단계 (FEED Scope 외, Provisional)</span>
+  </div>
+  <div class="gantt" id="gantt"></div>
+  <p class="note">Phase 2 EPC 일정은 이번 판에서 "Provisional to be confirmed during FEED"로 바뀌었습니다. Contracts(D) 10건과 Construction(E) 14건은 여전히 "? / From EPC"로 되어 있어 날짜가 없습니다.</p>
+</section>
+
+<section class="card">
+  <h2>FEED Level 3 Schedule(Draft 12/3 · OBE Plan R1 12/4) vs Annex E – 토목 Comment</h2>
+  <table>
+    <thead><tr><th>#</th><th>항목</th><th>Annex E</th><th>L3 Draft</th><th>토목 Comment</th></tr></thead>
+    <tbody id="l3"></tbody>
+  </table>
+  <p class="note">계약 Milestone은 Annex E 일자를 기준으로 두고 L3와 다른 항목은 공정관리팀에 Comment로 제출. 토목 BM 일정은 OBE Plan R1(12/4)을 반영.</p>
+</section>
+
+<section class="card">
+  <h2>OEM Lot 구성 – 토목 관련 Deliverable (Lot 구성·일자 변경 없음)</h2>
+  <div class="lots" id="lots"></div>
+</section>
+
+<section class="card">
+  <h2>토목 FEED / Cost Estimate Workflow</h2>
+  <div class="legend">
+    <span><i class="sw" style="background:var(--accent-soft);border:1px solid var(--accent)"></i>입력 · 처리</span>
+    <span><i class="sw" style="border:1px dashed var(--muted)"></i>공유 기준자료</span>
+    <span><i class="sw" style="background:var(--surface);border:1px solid var(--crit)"></i>FEED 이후 접수</span>
+    <span>— 실선: 정상 입력 &nbsp; - - 점선: Cut-off 이후 / OEM 미접수 시 As-built·Conceptual 대체 (Annex E Note 1)</span>
+  </div>
+  <div class="gantt" id="flow"></div>
+</section>
+
+<section class="card">
+  <h2>Engineering Cut-off(Note 1) 반영 – OEM 자료 미접수 시 대체자료 (토목)</h2>
+  <ul class="guide">
+    <li><b>Annex E Note 1:</b> Cut-off(1/19) 전에 받은 OEM 정보는 설계와 견적에 반영합니다. Cut-off 이후에는 기존 MMGP As-built 설계를 기준으로 진행할 수 있습니다. Lot 2에서 확인된 중요 항목은 양측이 합의해 반영하며, 이 부분은 Breakout Session에서 협의하기로 되어 있습니다.</li>
+    <li>이전 사업팀 지침(Conceptual Study / As-built로 진행)이 이번 판에서 계약 문구로 들어간 것입니다.</li>
+    <li>Award 지연 시 순연 조항은 삭제되었습니다. 이제 Annex E의 날짜가 고정 일자입니다.</li>
+  </ul>
+  <table>
+    <thead><tr><th>토목 입력</th><th>OEM 예정</th><th>미접수 시 대체자료</th><th>적용 · 한계</th></tr></thead>
+    <tbody id="fallback"></tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>분석 – FEED/Cost Estimate 영향</h2>
+  <table>
+    <thead><tr><th>#</th><th>영향</th><th>내용</th><th>대응</th></tr></thead>
+    <tbody id="findings"></tbody>
+  </table>
+</section>
+
+<section class="card">
+  <div class="rowhead"><h2>사업팀 회신 의견 (안) – 토목</h2><button type="button" id="copy">회신 문구 복사</button></div>
+  <pre class="reply" id="reply"></pre>
+  <p class="note" id="copymsg"></p>
+</section>
+
+<p class="note">출처: Annex E Milestone Dates and Key Milestone (ITB 접수본, 2026-11-30 작성), 이전 판 Annex E(11/8 Award), 사업팀 지침(2026-11-18), 사업팀 회의(2026-11-19). 토목 BM 일정(As-built Data 1/8, Civil BM 2/5, RFQ 견적 2/16~3/16, LSTK Cost Update 4/16~5/14)은 공정관리팀 FEED Level 3 Schedule OBE Plan R1(2026-12-04) 기준이며, LSTK는 4/15까지 MTO를 제출하고 LSTK Price(5/31)까지 업데이트합니다. 지반조사 보고서는 계약서대로 12주(11/19 기준 2/11)입니다.</p>
+</div>
+
+<script>
+const ORIG = Date.UTC(2026,10,19), DAY = 864e5;
+// KST today
+const _now=new Date(); const _kst=new Date(_now.getTime()+9*60*60*1000);
+const TODAY = Date.UTC(_kst.getUTCFullYear(), _kst.getUTCMonth(), _kst.getUTCDate());
+const SHIFT = 0;                     // Annex E 순연 조항 삭제 → 고정 일자
+const P = s => { const [y,m,d] = s.split('-').map(Number); return Date.UTC(y,m-1,d); };
+const S = s => P(s) + SHIFT*DAY;
+const fmt = t => new Date(t).toISOString().slice(0,10);
+const wOf = s => (P(s)-ORIG)/(7*DAY);
+const wTxt = s => { const w = wOf(s); return 'W' + (Math.abs(w-Math.round(w))<0.05 ? Math.round(w) : w.toFixed(1)); };
+const tok = t => t.replace(/\{d:([\d-]+)\}/g,(m,d)=>fmt(S(d)).slice(5).replace('-','/'));
+
+const rows = [
+ {t:'g', l:'A. Basic Engineering (FEED)'},
+ {t:'b', l:'FEED 기간 (11/19 Award ~ 5/15)', s:'2026-11-19', e:'2027-05-15', cls:'accent'},
+ {t:'m', l:'Concept Study 접수 · EDL · L3 Schedule · Org Chart', ms:[['2026-11-19','Concept Study'],['2026-11-29','EDL·L3'],['2026-12-06','Org']]},
+ {t:'m', l:'Breakout Session · KOM (11/22 → 12/1)', ms:[['2026-11-30','Breakout'],['2026-12-01','KOM']]},
+ {t:'m', l:'Engineering Cut-off (Note 1, 신설)', ms:[['2027-01-19','Cut-off',1]]},
+ {t:'m', l:'Plot Plan Freeze & P&ID 검토용 발행', ms:[['2027-01-31','',1]]},
+ {t:'m', l:'HAZOP Review Complete', ms:[['2027-02-21','']]},
+ {t:'m', l:'EPC Execution Plan(L2) · 3D Model Review', ms:[['2027-03-14','']]},
+ {t:'m', l:'OEM Class 3 정보 → AACE Class 3 (3/21 → 3/31)', ms:[['2027-03-15','OEM'],['2027-03-31','Class 3',1]]},
+ {t:'m', l:'FEED Completion (LD, LSTK 금액 제외)', ms:[['2027-05-15','FEED Completion (당초 4/30)',1]]},
+ {t:'m', l:'EPC LSTK Price Submission (신설)', ms:[['2027-05-31','LSTK Price',1]]},
+ {t:'g', l:'OEM Lot (Metso)'},
+ {t:'m', l:'Lot 1 접수 (PDC · Plot IFA · Site Conditions)', ms:[['2026-12-21','Lot 1 – Cut-off 前']], gold:1},
+ {t:'m', l:'Lot 2 접수 (Plot Plan AFD · Layout Freeze)', ms:[['2027-02-22','Lot 2 – Cut-off 後, 중요항목 합의 반영']], gold:1},
+ {t:'m', l:'Lot 3 접수 (Preliminary Steel · MTO)', ms:[['2027-04-12','Lot 3']], gold:1},
+ {t:'m', l:'Lot 4 접수 (Foundation Loading Diagrams)', ms:[['2027-06-07','Lot 4 · FEED·LSTK Price 이후',1]]},
+ {t:'g', l:'토목 확인 포인트'},
+ {t:'m', l:'Engineering Cut-off (하위 Stream 확정)', ms:[['2027-01-19','Cut-off',1]], civ:1},
+ {t:'m', l:'지반조사 보고서 (계약서 12주)', ms:[['2027-02-11','지반조사 보고서 – Class 3 최대 반영']], civ:1},
+ {t:'c', l:'MMGP As-built Data Development (OBE R1)', s:'2026-11-27', e:'2027-01-08'},
+ {t:'c', l:'Civil BM/BOQ Take-up for RFQ (OBE R1)', s:'2027-01-11', e:'2027-02-05'},
+ {t:'m', l:'Civil BM 제출 (RFQ용, 단일 BM)', ms:[['2027-02-05','Civil BM',1]], civ:1},
+ {t:'c', l:'RFQ 준비·발행 → 협력사 견적 접수 (OBE R1)', s:'2027-02-10', e:'2027-03-16'},
+ {t:'c', l:'견적 Clarification → EPC Cost Summary', s:'2027-03-17', e:'2027-03-31'},
+ {t:'m', l:'AACE Class 3 Cost 제출 (3/31)', ms:[['2027-03-31','Class 3 제출',1]], civ:1},
+ {t:'c', l:'MTO 업데이트 (지반조사·지형측량 → LSTK)', s:'2027-02-06', e:'2027-04-15'},
+ {t:'m', l:'LSTK MTO 제출 (이후 LSTK Price까지 업데이트)', ms:[['2027-04-15','LSTK MTO',1]], civ:1},
+ {t:'c', l:'LSTK Cost Update (공사·구매·설계, OBE R1)', s:'2027-04-16', e:'2027-05-14', note:'4/15 MTO 기준 업데이트'},
+ {t:'c', l:'EPC LSTK Cost Summary & Clarification', s:'2027-05-17', e:'2027-05-31'},
+ {t:'m', l:'FEED Completion → LSTK Price 제출', ms:[['2027-05-15','FEED'],['2027-05-31','LSTK Price',1]], civ:1},
+ {t:'g', l:'B. Detailed Design (Phase 2 EPC, Provisional) – FEED Scope 외', out:1},
+ {t:'b', l:'Detailed Design 기간', s:'2027-07-04', e:'2028-05-28', cls:'accent'},
+ {t:'m', l:'Eng. Deliverable List · ECI(핵심 설계정보) 확보', ms:[['2027-07-18','EDL'],['2027-09-26','ECI']]},
+ {t:'m', l:'60% · 90% Model Review', ms:[['2027-10-17','60%'],['2027-11-21','90%']]},
+ {t:'m', l:'First Concrete Drawings → Concrete 착공', ms:[['2027-11-28',''],['2028-01-02','',1]]},
+ {t:'g', l:'C. Procurement'},
+ {t:'m', l:'도착: Crushed Ore Storage · Flotation · Elution', ms:[['2027-03-31','COS'],['2027-04-30','Flot·Elution']]},
+ {t:'m', l:'도착: Primary Crushing · Pebble · POX Services', ms:[['2027-05-30','']]},
+ {t:'m', l:'도착: POX · CIL Package', ms:[['2027-06-30','']]},
+ {t:'m', l:'도착: SAG Mill · Ball Mill', ms:[['2027-09-30','']]},
+ {t:'b', l:'Structural Steel 반입 (First~Last)', s:'2028-04-09', e:'2028-07-02', cls:'accent'},
+ {t:'m', l:'Mechanical / Electrical 최종 반입', ms:[['2028-04-30','Mech'],['2028-07-30','Elec']]},
+ {t:'g', l:'E. Construction & Commissioning'},
+ {t:'b', l:'Concrete 착공 ~ MC 전체', s:'2028-01-02', e:'2029-01-07', cls:'accent'},
+ {t:'m', l:'MC: Crushing · Grinding', ms:[['2028-11-12','Crush'],['2028-12-10','Grind']]},
+ {t:'m', l:'MC: 전체 공정 (Leach·POX·Gold 등)', ms:[['2029-01-07','']]},
+ {t:'m', l:'First Gold (2029-01-28 → 05-31)', ms:[['2029-05-31','']]},
+];
+
+const tiles = [
+ ['FEED Award (기준일)','2026-11-19',' · 당초 11/8'],
+ ['Engineering Cut-off','2027-01-19',' · Note 1 신설'],
+ ['Civil BM 제출 (RFQ용)','2027-02-05',' · OBE R1, 2nd·Final BM 없음'],
+ ['AACE Class 3 Cost 제출','2027-03-31',' · 당초 3/21'],
+ ['LSTK MTO 제출','2027-04-15',' · 이후 5/31까지 업데이트'],
+ ['FEED Completion · LD 대상','2027-05-15',' · 당초 4/30, LSTK 금액 제외','ld'],
+ ['EPC LSTK Price Submission','2027-05-31',' · 신설'],
+ ['Concrete 착공 (no later than)','2028-01-02','','out'],
+ ['Mechanical Completion 전체','2029-01-07','','out'],
+ ['First Gold','2029-05-31',' · 당초 2029-01-28','out'],
+];
+
+// [항목, 이전, 신규, 영향, 변경여부(1=날짜/내용 변경, 2=신설)]
+const DIFF = [
+ ['FEED Award (Reference Date)','2026-11-08','2026-11-19','기준일만 11일 늦어지고 이후 일자는 대부분 그대로 → 실제 FEED 기간이 그만큼 짧아짐',1],
+ ['Award 지연 시 순연 조항','"Weeks shall remain, dates aligned with actual award"','<span class="chg">삭제</span>','이제 날짜가 고정 일자. 순연 기대 불가 → 일정 여유 없음',1],
+ ['Concept Study Deliverable from Employer','–','2026-11-19','Metso Conceptual Study(MD-231)가 공식 Input으로 명시 → As-built와 함께 대체자료 근거',2],
+ ['Breakout Session','–','11월 4주차','토목 Agenda(11/30~12/1) 진행 완료',2],
+ ['Kick-off Meeting','2026-11-22','2026-12-01','EDL·L3 Schedule(11/29)이 KOM보다 앞섬 → 제출 여부 확인',1],
+ ['Engineering Cut-off (Note 1)','–','2027-01-19','이전 "1월 중순" 내부 기준이 계약 일자로 확정. 이후 OEM 정보는 As-built 기준 진행 가능',2],
+ ['Execution Plan','Level 3 Schedule 포함','<span class="chg">EPC</span> Execution Plan, <span class="chg">Level 2</span> Schedule 포함','토목 영향 작음 (EPC 입찰용 Plan)',1],
+ ['3D Model Reviews Complete','30% Engineering 3D Model Review','"30%" 표기 삭제 (3/14 동일)','Review 범위 정의가 필요 (Class 3 직전)',1],
+ ['AACE Class 3 Final Estimate','2027-03-21','2027-03-31','내부 기준(3/30)과 1일 차이. BM 일정(2/12·2/19·3/12) 유지',1],
+ ['FEED Completion (LD)','2027-04-30','2027-05-15','LSTK MTO 4/15로 재설정',1],
+ ['EPC LSTK Price Submission','–','2027-05-31','FEED Completion 이후 16일 금액 산정 기간 확보',2],
+ ['LD 대상 FEED Package','FEED package(TBD), Key Date TBD','"LSTK price 제외" 명시, Key Date 공란','LSTK 금액은 LD 대상에서 빠짐 → LD 리스크 감소. Key Date(5/15) 기재 요청',1],
+ ['Phase 2 EPC','확정 표기','"Provisional to be confirmed during FEED"','FEED Scope 외 (참고)',1],
+ ['First Gold','2029-01-28','2029-05-31','MC(2029-01-07)와 Concrete 착공(2028-01-02)은 그대로. 토목 영향 없음',1],
+ ['Contract No.','CPP-ITB-PD&E-26-101','CPP-ITB-PD&E-26-111','문서·Transmittal 표기 갱신',1],
+ ['OEM Lot 1~4 구성·일자','12/21 · 2/22 · 4/12 · 6/07','변경 없음','Lot 4 기초하중은 FEED Completion·LSTK Price 모두 이후',0],
+];
+
+
+const L3 = [
+ ['FEED Award (기준일)','2026-11-19','2026-11-27','기준일 확정 요청 – 지반조사 12주가 2/11 ↔ 2/19로 달라짐',1],
+ ['Kick-off Meeting','2026-12-01','2026-12-11','실제 KOM 일자 확인',1],
+ ['EDL · L3 Schedule / Org Chart','11-29 / 12-06','2026-12-24','Annex E 일자 적용 또는 합의 근거 명기',1],
+ ['Engineering Cut-off (Note 1)','2027-01-19','누락','Milestone 추가 → Civil BM(2/5) 선행 Link',1],
+ ['Plot Plan Freeze & P&ID','2027-01-31','2027-02-26','Site Grading·Drainage 연동, Annex E 적용 요청',1],
+ ['OEM Lot 3','2027-04-12','2027-03-15','3/15는 "OEM info for Class 3 Estimate" → 명칭·일자 정정',1],
+ ['OEM Lot 4 (Foundation Loads)','2027-06-07','누락','Milestone 추가 – 기초는 As-built 하중 근거',1],
+ ['HAZOP / Exec. Plan · 3D Review','02-21 / 03-14','2027-04-16','Annex E 적용 또는 변경 근거 명기',1],
+ ['AACE Class 3','2027-03-31','2027-03-31','일치',0],
+ ['FEED Completion (LD)','2027-05-15','2027-05-17','LD 대상 → Annex E 5/15 적용 요청',1],
+ ['EPC LSTK Price','2027-05-31','2027-05-31','일치',0],
+ ['지반조사·지형측량 보고서','계약 12주','누락','Input Milestone 추가 (Design Basis IFD·Grading·MTO 선행)',1],
+ ['토목 Foundation (계산서·Conceptual Dwg)','Deliverable','누락 (건축만 지정)','CV Activity 추가 (IFR 4/15 → IFD 5/14)',1],
+ ['토목 BM (내부, OBE R1 12/4)','Rev 2/19 · 최대 3/12','As-built 1/8 · Civil BM 2/5 (단일) · RFQ 견적 2/16~3/16','OBE R1 반영 – 2nd·Final BM 삭제, BM 1주 당겨짐',2],
+ ['Civil MTO IFR','LSTK MTO 4/15','2027-04-15','일치 – 4/16~5/14 LSTK Cost Update, 5/31 제출',0],
+];
+
+const lots = [
+ ['Lot 1','2026-12-21','PDC, Material Balance, PFD(IFA), Equipment List(IFR), Plot Plan(IFA), Battery Limits, 3D Model(IFI), Structural Design Criteria, Site Conditions – <b>Cut-off(1/19) 前 → 설계·Class 3 반영</b>'],
+ ['Lot 2','2027-02-22','Plot Plan(AFD), 3D Model(IFA), Load Lists(IFR, 전기), Structural Design Criteria(AFD), Layout Freezes, Class III 견적 → 3/15로 이동 – <b>Cut-off 後 → Note 1: 중요 항목만 양측 합의해 반영 (협의 대상)</b>'],
+ ['Lot 3','2027-04-12','Equipment Arrangement Drawings, Equipment Datasheets, 3D Model(IFR), Preliminary MTO, Preliminary Steel Quantities, CAPEX – <b>LSTK MTO(4/15) 3일 전 → LSTK 금액 산정 기간(~5/31) 반영</b>'],
+ ['Lot 4','2027-06-07','<em>Foundation Loading Diagrams, Preliminary Foundation Model</em>, Final Plant Layout, Final 3D Model, HAZOP Documentation – <b>FEED Completion(5/15)·LSTK Price(5/31) 모두 이후</b>', 1],
+];
+
+const fallback = [
+ ['Plot Plan · Layout','Lot 1 IFA {d:2026-12-21} / Lot 2 AFD {d:2027-02-22}','Concept Study Preliminary Plant Layout (Employer 11/19 제공)','Cut-off {d:2027-01-19} 기준 Lot 1 IFA + Conceptual Layout으로 산출. Lot 2 AFD는 Cut-off 이후 → 중요 변경만 합의 반영'],
+ ['장비 목록 · 중량','Lot 1 IFR / Lot 2 AFD','Conceptual Equipment List MD-231-3000-EG-PR-LST-0001 R2','SAG Mill 등 일부 중량 공란 → As-built 유사 장비 또는 Vendor 실적 가정'],
+ ['기초하중','Lot 4 {d:2027-06-07}','MMGP As-built 계산서 MD-216','FEED·Class 3·LSTK 모두 As-built 기준 (Note 1 근거). 미반영분은 EPC 단계 업데이트'],
+ ['철골 물량','Lot 3 Preliminary Steel {d:2027-04-12}','Conceptual Steel BOM MD-231-1000-EG-GM-BOM-0001','기초·Anchor MTO Benchmark, LSTK 금액 산정 기간에 반영'],
+ ['전기 부하 (변전소·Trench)','Lot 2 IFR / Lot 3 AFD','Conceptual EL-LST-0007, EL-SLD-0001','변압기 기초·Oil Containment는 Conceptual 기준'],
+ ['Structural Design Criteria','Lot 1 / Lot 2 AFD','Ma\'aden C02 + Project 수정본','SBC 2024 기준 (Lot 1 Cut-off 전 접수분 반영)'],
+ ['Site Conditions','Lot 1 {d:2026-12-21}','MD-216-1000-EG-GE-SPC-0001 + 신규 부지 Site Data','Metso가 MD-216 참조 중 → 기준 일치 확인'],
+ ['지반조사 (사업주)','계약서 12주 = {d:2027-02-11}','MM 지반조사 보고서 MD-216-3000-EG-CV-RPT-1008','Class 3: 접수 시 3주 내 최대 반영, 지연 시 기존 값. LSTK MTO {d:2027-04-15}: 연약지반·Pile 여부, 부지정지 반영'],
+ ['지형측량','보고서 접수 시','기존 MM 지형측량 자료','MTO 업데이트 기간에 부지정지 물량 갱신 (LSTK MTO {d:2027-04-15})'],
+];
+
+const F = [
+ ['h',1,'순연 조항 삭제 + Award 11일 지연 → 실질 FEED 기간 단축','Award는 11/8 → 11/19로 바뀌었지만 Cut-off·Plot Freeze·HAZOP 등 중간 일자는 그대로입니다. 이전 판의 "Award 지연 시 같은 주수만큼 순연" 문구도 삭제되어, 늦어진 11일을 당사가 흡수해야 합니다. 표의 "Number of Month" 값(실제로는 Week)도 11/19 기준과 맞지 않습니다(예: EDL 3.0주 = 11/29는 Award 후 10일).','날짜를 고정 일자로 보고 내부 일정을 재검토. Week 열 정정(또는 삭제)과 고정 일자 여부를 계약 전 확인 요청.'],
+ ['h',1,'Engineering Cut-off 1/19 계약 반영 (Note 1)','Cut-off 전 OEM 정보만 설계·견적에 반영, 이후는 MMGP As-built 기준 진행 가능. Lot 2(2/22)의 중요 항목은 양측 합의로 반영합니다.','토목 기존 방침(As-built·Conceptual 기준)과 일치 → 유리. 다만 "중요 항목(significant)" 기준과 반영 시 일정·물량 조정 방법을 Breakout/KOM에서 문서로 확정 필요.'],
+ ['m',1,'EPC LSTK Price Submission 5/31 분리 · LD 대상에서 LSTK 금액 제외','FEED Completion(5/15) Key Milestone은 "LSTK price 제외"로 명시. LSTK 금액은 16일 뒤 5/31 제출.','LD 리스크 감소. LSTK MTO는 4/15에 제출하고, 이후 LSTK Price(5/31)까지 Lot 3 Steel·측량 등을 업데이트.'],
+ ['h',1,'기초하중(Lot 4 6/07)이 LSTK Price 이후','Foundation Loading Diagrams·Preliminary Foundation Model은 FEED Completion(5/15)과 LSTK Price(5/31) 모두보다 늦습니다.','FEED·Class 3·LSTK 모두 MMGP As-built 기초하중 기준(Note 1 근거). LSTK Assumption에 "OEM 기초하중 미반영, EPC 단계 업데이트" 명기.'],
+ ['h',1,'OBE R1: Civil BM 2/5 단일 제출 – 수정 BM 기회 없음','OBE Plan R1(12/4)에서 Civil BM/BOQ Take-up 1/11~2/5 후 바로 RFQ(2/10~2/15)·협력사 견적(2/16~3/16)·Clarification(3/17~3/24)·EPC Cost Summary(3/25~3/31). 이전 2nd BM(3/11)·Final BM(4/30)은 삭제되고 1st BM이 2/12 → 2/5로 1주 당겨짐. 지반조사 보고서(2/11)는 BM 이후 접수.','Civil BM은 Cut-off(1/19) 전 정보 + As-built로 2/5 확정. 지반조사 결과는 Clarification(3/17~3/24) 기간에 물량 변동분만 반영 가능 여부 사업팀 협의, 나머지는 LSTK MTO(4/15) 반영.'],
+ ['m',0,'KOM 12/1 – EDL·L3 Schedule(11/29), Org Chart(12/6) 임박','KOM이 11/22 → 12/1로 늦어졌지만 EDL·L3 Schedule은 11/29 그대로라 KOM보다 앞섭니다. Org Chart는 12/6.','토목 EDL·L3 입력 제출 여부 확인, 조직도(40h 기준) 12/6 전 확정.'],
+ ['m',0,'Plot Plan Freeze(1/31)가 OEM Plot AFD(Lot 2, 2/22)보다 빠름','Freeze 이후 Layout 변경은 Note 1의 중요 항목 합의로만 반영됩니다.','부지정지·Earthwork MTO는 Lot 1 IFA / Conceptual Layout 기준, 변경은 Change Log 관리.'],
+ ['l',0,'LD Key Date 공란','"Key Date:" 칸이 비어 있습니다 (이전 판 TBD).','Key Date = 2027-05-15 기재와 FEED Package 범위 확정 요청.'],
+ ['l',0,'Phase 2 Provisional · First Gold 2029-05-31','Phase 2는 FEED 중 확정 예정. First Gold만 4개월 늦어졌고 MC·Concrete 착공 일자는 그대로입니다.','FEED Scope 외. EPC 입찰 시 Level 3 Baseline에서 토목 패키지 일정 제시.'],
+];
+
+const REPLY = `[토목] Annex E(ITB 접수본, 11/19 Award) 검토 의견 – FEED/Cost Estimate 영향 항목
+
+1. Award 일자 · 순연 조항
+ - Award가 11/8 → 11/19로 바뀌었으나 중간 일자는 그대로이고, "Award 지연 시 동일 주수 순연" 조항이 삭제되었습니다. 실질 FEED 기간이 11일 줄어든 것으로 보고 내부 일정을 관리하겠습니다.
+ - 표의 "Number of Month" 값(실제 Week)이 11/19 기준과 맞지 않으므로 계약 전 정정 또는 삭제를 요청드립니다.
+
+2. Engineering Cut-off (1/19, Note 1)
+ - Cut-off 전 접수 OEM 정보만 Class 3 BM에 반영하고, 이후는 MMGP As-built 기준으로 진행하겠습니다.
+ - Lot 2(2/22)의 "중요 항목" 판단 기준과 반영 시 일정·물량 조정 방법을 Breakout/KOM에서 문서로 확정해 주시기 바랍니다.
+
+3. AACE Class 3 (3/31)
+ - Civil BM은 OBE Plan R1에 따라 2/5에 한 번 제출(RFQ용)하며, 이후 협력사 견적(2/16~3/16)·Clarification(3/17~3/24)을 거쳐 3/31 제출합니다. 지반조사 보고서(계약서 12주, 2/11)는 BM 이후 접수되므로 Class 3에는 Clarification 기간 반영 여부를 협의하고, 나머지는 LSTK MTO(4/15)에 반영합니다.
+
+4. LSTK MTO · LSTK Price (5/31 신설)
+ - LSTK MTO는 4/15까지 제출하고, OBE R1의 LSTK Cost Update(4/16~5/14)·Cost Summary(5/17~5/31)에 Lot 3(4/12) Steel·측량 등을 반영하겠습니다.
+
+5. Foundation Loading Diagrams (Lot 4, 6/07)
+ - FEED Completion과 LSTK Price 이후 접수되므로 FEED·Class 3·LSTK 모두 MMGP As-built 기초하중 기준으로 수행하고, LSTK Assumption에 미반영·EPC 단계 업데이트를 명기하겠습니다.
+
+6. LD 대상 FEED Completion
+ - LSTK 금액 제외 명시는 확인했습니다. Key Date(5/15) 기재와 FEED Package 범위 확정 시 OEM Lot 4 의존 Deliverable 제외를 요청드립니다.`;
+
+const css = getComputedStyle(document.documentElement);
+const col = n => css.getPropertyValue('--'+n).trim();
+const ns = 'http://www.w3.org/2000/svg';
+
+function drawGantt(){
+  const box = document.getElementById('gantt'); box.innerHTML='';
+  const a0 = new Date(ORIG + SHIFT*DAY);
+  const start = Date.UTC(a0.getUTCFullYear(), a0.getUTCMonth(), 1);
+  const lastD = new Date(S('2029-05-31'));
+  const end = Date.UTC(lastD.getUTCFullYear(), lastD.getUTCMonth()+2, 1);
+  const LW = 292, PX = 1.0, RH = 26, TOP = 46;
+  const SVGW = LW + (end-start)/DAY*PX + 8, H = TOP + rows.length*RH + 10;
+  const x = t => LW + (t-start)/DAY*PX;
+  const svg = document.createElementNS(ns,'svg');
+  svg.setAttribute('width',SVGW); svg.setAttribute('height',H); svg.setAttribute('viewBox',`0 0 ${SVGW} ${H}`);
+  svg.setAttribute('role','img'); svg.setAttribute('aria-label','Annex E 마일스톤 바차트');
+  const el = (n,a,txt) => { const e=document.createElementNS(ns,n); for(const k in a) e.setAttribute(k,a[k]); if(txt!=null) e.textContent=txt; svg.appendChild(e); return e; };
+  let first = true;
+  for(let t=start; t<end; ){
+    const d = new Date(t), m = d.getUTCMonth(), xx = x(t);
+    el('line',{x1:xx,x2:xx,y1:TOP-14,y2:H-6,stroke:col('line'),'stroke-width':m===0?1.4:0.6});
+    el('text',{x:xx+3,y:TOP-4,'font-size':10,fill:col('muted')}, m+1);
+    if(m===0||first) el('text',{x:xx+3,y:14,'font-size':12,'font-weight':700,fill:col('ink')}, d.getUTCFullYear());
+    first=false; t = Date.UTC(d.getUTCFullYear(), m+1, 1);
+  }
+  el('rect',{x:x(S('2026-11-19')),y:TOP-14,width:x(S('2027-05-15'))-x(S('2026-11-19')),height:H-TOP+8,fill:col('accent-soft'),opacity:0.45});
+  if(TODAY>start && TODAY<end){
+    el('line',{x1:x(TODAY),x2:x(TODAY),y1:20,y2:H-6,stroke:col('crit'),'stroke-width':1.2,'stroke-dasharray':'3 3'});
+    el('text',{x:x(TODAY)+4,y:28,'font-size':10.5,fill:col('crit')},'오늘 '+fmt(TODAY).slice(5));
+  }
+  let OUT=false; const GRAY='#9aa0a6', GSOFT='#c4c8cc';
+  const outIdx = rows.findIndex(r=>r.out);
+  if(outIdx>=0) el('rect',{x:0,y:TOP+outIdx*RH,width:SVGW,height:(rows.length-outIdx)*RH,fill:'#8a9096',opacity:0.07});
+  rows.forEach((r,i)=>{
+    const y = TOP + i*RH, cy = y + RH/2;
+    if(r.out) OUT=true;
+    if(r.t==='g'){ el('rect',{x:0,y:y+2,width:SVGW,height:RH-4,fill:OUT?'#eceef0':col('bg')}); el('text',{x:8,y:cy+4,'font-size':12.5,'font-weight':700,fill:OUT?GRAY:col('accent')}, r.l); return; }
+    el('text',{x:16,y:cy+4,'font-size':12,fill:OUT?GRAY:col('ink')}, r.l);
+    el('line',{x1:LW,x2:SVGW,y1:y+RH,y2:y+RH,stroke:col('line'),'stroke-width':0.4});
+    if(r.t==='b'||r.t==='c'){
+      const s=S(r.s), e=S(r.e), c = r.t==='c'?'civil':r.cls;
+      el('rect',{x:x(s),y:cy-7,width:Math.max(3,x(e)-x(s)),height:14,rx:3,fill:OUT?GSOFT:col(c),opacity:0.9});
+      if(r.flag) el('rect',{x:x(s),y:cy-7,width:x(e)-x(s),height:14,rx:3,fill:'none',stroke:col('crit'),'stroke-width':2});
+      const bt = `${fmt(s).slice(2)} ~ ${fmt(e).slice(2)} · ${wTxt(r.s)}~${wTxt(r.e).slice(1)}` + (r.flag?'  FEED Completion 이후':'') + (r.note?'  · '+r.note:'');
+      const fitR = x(e)+6+bt.length*6.2 < SVGW;
+      el('text',{x:fitR?x(e)+6:x(s)-6,'text-anchor':fitR?'start':'end',y:cy+4,'font-size':10.5,fill:OUT?GSOFT:(r.flag?col('crit'):col('muted')),class:'num'}, bt);
+    } else {
+      const pts = r.ms.map(([d,lab,crit])=>({x:x(S(d)),d,lab,crit}));
+      const cl=[]; pts.forEach(p=>{ const c=cl[cl.length-1]; if(c && p.x-c[c.length-1].x<110) c.push(p); else cl.push([p]); });
+      pts.forEach(p=>{ const c = OUT?GSOFT:(p.crit?col('crit'):(r.civ?col('civil'):(r.gold?col('gold'):col('accent'))));
+        el('rect',{x:p.x-5,y:cy-5,width:10,height:10,transform:`rotate(45 ${p.x} ${cy})`,fill:c}); });
+      cl.forEach(c=>{
+        const txt = c.map(p=>`${fmt(S(p.d)).slice(5)} ${wTxt(p.d)}${p.lab?' '+p.lab:''}`).join(' · ');
+        const crit = c.some(p=>p.crit), last=c[c.length-1].x, firstX=c[0].x;
+        const right = last + 9 + txt.length*6.2 < SVGW;
+        el('text',{x:right?last+9:firstX-9,y:cy+4,'text-anchor':right?'start':'end','font-size':10.5,fill:OUT?GSOFT:(crit?col('crit'):col('muted')),class:'num'}, txt);
+      });
+    }
+  });
+  box.appendChild(svg);
+}
+
+
+function drawFlow(){
+  const box=document.getElementById('flow'); box.innerHTML='';
+  const CX=[12,392,700,990], NW=206, NH=36, RY=54, TOP=44;
+  const N={
+    i1:[0,0,'OEM Lot 1·2 (12/21·2/22)','in'], i2:[0,1,'OEM Lot 3 (4/12)','in'],
+    i4:[0,2,'Conceptual Study (MD-231)','in'], i5:[0,3,'MM As-built (MD-216)','in'], i8:[0,4,'Design Criteria R1 (SBC 2024)','in'],
+    i6:[0,5,'지반조사 보고서 (12W)','in'], i7:[0,6,'지형측량 보고서','in'], i3:[0,7,'OEM Lot 4 (6/07) 기초하중','late'],
+    p1:[1,0.6,'Plot Plan · 부지정지 검토','pr'], p2:[1,2.4,'기초 설계 · 하중 적용','pr'], p3:[1,4.7,'지반조사 검토 (LSTK 반영)','pr'], p4:[1,6.2,'MTO 업데이트 기간','pr'],
+    s1:[2,1.4,'물량산출 근거 Sheet (BM)','sh'], s2:[2,4.0,'Design Basis Freeze','sh'], s3:[2,7.0,'미반영 항목 Log','sh'],
+    o1:[3,0.6,'AACE Class 3 (BM 2/12 → 3/31)','out'], o2:[3,2.6,'LSTK MTO 4/15 → Price 5/31','out'], o3:[3,4.6,'FEED Completion 5/15 (LD)','out'], o4:[3,7.0,'LSTK 이후 EPC 입찰 업데이트','out'],
+  };
+  const E=[
+    ['i1','p1','Plot IFA (Cut-off 前)'],['i4','p1','Layout',1],['i7','p1','지형 · 부지정지'],
+    ['i1','p2','장비 목록'],['i4','p2','장비중량',1],['i5','p2','기초하중 (Lot 4 대체)',1],
+    ['i2','s1','Steel 물량'],['i3','s3','FEED 이후 접수'],
+    ['i6','p3','지반조사'],['i5','p3','기존 지반조사 (지연 시)',1],['i8','s2','설계 기준'],
+    ['i6','p4','연약지반 · Pile'],['i7','p4','측량 갱신'],
+    ['p1','s1','부지정지 물량'],['p2','s1','기초 물량'],['p3','s2','지지력 · Site Class'],['p4','s3','지연분'],['p4','o2','LSTK 반영'],
+    ['s1','o1','Class 3 MTO'],['s1','o2','LSTK MTO'],['s2','o3','FEED Package'],['s3','o4','Lot 4 · 지반조사 지연분'],
+  ];
+  const W=CX[3]+NW+16, H=TOP+8*RY+10;
+  const svg=document.createElementNS(ns,'svg'); svg.setAttribute('width',W); svg.setAttribute('height',H); svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.setAttribute('role','img'); svg.setAttribute('aria-label','토목 FEED Cost Estimate Workflow');
+  const el=(n,a,t)=>{const e=document.createElementNS(ns,n); for(const k in a) e.setAttribute(k,a[k]); if(t!=null) e.textContent=t; svg.appendChild(e); return e;};
+  ['입력 (데이터가 생기는 곳)','처리 · 검토','공유 기준자료','결과물'].forEach((h,i)=>el('text',{x:CX[i]+NW/2,y:18,'text-anchor':'middle','font-size':12.5,'font-weight':700,fill:col('muted')},h));
+  const pos=k=>{const [c,r]=N[k]; return {x:CX[c], y:TOP+r*RY};};
+  const g1=document.createElementNS(ns,'g'); svg.appendChild(g1);
+  const lbls=[];
+  E.forEach(([a,b,l,d])=>{
+    const A=pos(a), B=pos(b), x1=A.x+NW, y1=A.y+NH/2, x2=B.x, y2=B.y+NH/2, mx=(x1+x2)/2;
+    const p=document.createElementNS(ns,'path');
+    p.setAttribute('d',`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2-6},${y2}`);
+    p.setAttribute('fill','none'); p.setAttribute('stroke',col('muted')); p.setAttribute('stroke-width',1.1); p.setAttribute('opacity',0.7);
+    if(d) p.setAttribute('stroke-dasharray','5 4');
+    g1.appendChild(p);
+    const ar=document.createElementNS(ns,'path'); ar.setAttribute('d',`M${x2-7},${y2-4} L${x2},${y2} L${x2-7},${y2+4} Z`); ar.setAttribute('fill',col('muted')); g1.appendChild(ar);
+    const t=0.5, lx=(1-t)**3*x1+3*(1-t)**2*t*mx+3*(1-t)*t*t*mx+t**3*x2, ly=(1-t)**3*y1+3*(1-t)**2*t*y1+3*(1-t)*t*t*y2+t**3*y2;
+    lbls.push([lx,ly,l]);
+  });
+  Object.entries(N).forEach(([k,[c,r,l,kind]])=>{
+    const {x,y}=pos(k);
+    const fill = kind==='sh'?col('surface'):(kind==='out'?col('bg'):(kind==='late'?col('surface'):col('accent-soft')));
+    const stroke = kind==='late'?col('crit'):(kind==='sh'?col('muted'):(kind==='out'?col('ink'):col('accent')));
+    el('rect',{x,y,width:NW,height:NH,rx:kind==='out'?18:7,fill,stroke,'stroke-width':kind==='late'?1.8:1.2,'stroke-dasharray':kind==='sh'?'5 4':''});
+    el('text',{x:x+NW/2,y:y+NH/2+4,'text-anchor':'middle','font-size':12,'font-weight':600,fill:kind==='late'?col('crit'):col('ink')},tok(l).replace(/\((\d{4}-\d\d-\d\d)\)/g,''));
+  });
+  const placed=[];
+  lbls.forEach(L=>{ const w=L[2].length*7.2+14; L.w=w;
+    let tries=0; while(tries<12 && placed.some(P=>Math.abs(P[0]-L[0])<(P.w+w)/2+2 && Math.abs(P[1]-L[1])<19)){ L[1]+= (tries%2?-1:1)*19*(tries+1); tries++; }
+    placed.push(L); });
+  lbls.forEach(([lx,ly,l])=>{
+    const w=l.length*7.2+14;
+    el('rect',{x:lx-w/2,y:ly-9,width:w,height:18,rx:9,fill:col('surface'),stroke:col('line')});
+    el('text',{x:lx,y:ly+4,'text-anchor':'middle','font-size':10.5,fill:col('muted')},l);
+  });
+  box.appendChild(svg);
+}
+
+function render(){
+  document.getElementById('tiles').innerHTML = tiles.map(([k,d,ex,c])=>
+    `<div class="tile ${c||''}"><span class="k">${k}</span><span class="v">${fmt(S(d))}</span><span class="w">${wTxt(d)}${ex}</span>${c==='out'?'<span class="x">EPC 단계 · FEED Scope 외</span>':''}</div>`).join('');
+  document.getElementById('diff').innerHTML = DIFF.map((r,i)=>
+    `<tr><td class="n">${i+1}</td><td><b>${r[0]}</b>${r[4]===2?'<span class="new">신설</span>':''}</td><td class="num">${r[1]}</td><td class="num">${r[4]?'<span class="chg">'+r[2]+'</span>':r[2]}</td><td>${r[3]}</td></tr>`).join('');
+  document.getElementById('l3').innerHTML = L3.map((r,i)=>`<tr><td class="n">${i+1}</td><td><b>${r[0]}</b></td><td class="num">${r[1]}</td><td class="num">${r[4]===1?'<span class="chg">'+r[2]+'</span>':r[2]}</td><td>${r[3]}${r[4]===2?'<span class="new">반영</span>':''}</td></tr>`).join('');
+  document.getElementById('lots').innerHTML = lots.map(([n,d,t,hl])=>
+    `<div class="lot ${hl?'hl':''}"><b>${n}</b><span class="d">${fmt(S(d))} · ${wTxt(d)}${hl?' (FEED Completion 이후)':''}</span><br>${tok(t)}</div>`).join('');
+  document.getElementById('fallback').innerHTML = fallback.map(f=>`<tr><td><b>${f[0]}</b></td><td class="num">${tok(f[1])}</td><td>${f[2]}</td><td>${tok(f[3])}</td></tr>`).join('');
+  const lab = {h:['상','c-h'], m:['중','c-m'], l:['하','c-l']};
+  document.getElementById('findings').innerHTML = F.map((f,i)=>
+    `<tr><td class="n">${i+1}</td><td><span class="chip ${lab[f[0]][1]}">${lab[f[0]][0]}</span></td><td><b>${f[2]}</b>${f[1]?'<span class="tag">FEED/견적 치명</span>':''}<br>${tok(f[3])}</td><td>${tok(f[4])}</td></tr>`).join('');
+  document.getElementById('reply').textContent = REPLY;
+  drawGantt();
+  drawFlow();
+}
+document.getElementById('copy').addEventListener('click', async ()=>{
+  const m = document.getElementById('copymsg');
+  try { await navigator.clipboard.writeText(REPLY); m.textContent='회신 문구를 복사했습니다.'; }
+  catch(e){ m.textContent='복사가 막혀 있습니다. 위 문구를 드래그해서 복사해 주세요.'; }
+});
+render();
+
+</script>
+</body>
+</html>
