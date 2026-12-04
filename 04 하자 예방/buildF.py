@@ -407,7 +407,7 @@ for g, (th, tn) in zip(GROUPS, ((266, 267), (268, 269), (270, 271))):
     set_shape_text(S[f'Text {tn}'], [f'다빈도 시점 : {sc[0][0]:02d} ({sc[0][1]}건) · {sc[1][0]:02d} ({sc[1][1]}건)',
                                      f'▶ C/L 고도화 : {cc_[0][0]} · {cc_[1][0]}'])
 set_shape_text(S['Text 272'], '▶ 점검 시점(GOLD FEED Activity)별 하자·L&L 건수')
-PH = [((1, 2, 3, 4), '01~04 전략·Code 분석·KOM·외주', '26.11~12'), ((5, 6, 7), '05~07 OEM Lot1·Risk WS·공기적정성', '26.12'),
+PH = [((1, 2, 3, 4), '01~04 Award·Code 분석·KOM·외주', '26.11~12'), ((5, 6, 7), '05~07 OEM Lot1·Risk WS·공기적정성', '26.12'),
       ((8, 9, 10), '08~10 제공데이터·초기물량·사업수행', '27.01'), ((11, 12, 13), '11~13 Criteria IFA·3D 착수·1st BM', '27.01~02'),
       ((14, 15, 16, 17), '14~17 U/G 협의·부지정지·Plot Plan Freeze', '27.02'), ((18, 19), '18·19 지반자문·구조자문', '27.03'),
       ((20, 21, 22, 23), '20~23 2nd BM·Special Prot.·Class 3', '27.03'), ((24, 25), '24·25 Road&Paving·Civil IFR', '27.04'),
@@ -508,7 +508,7 @@ box(s4, FX1 + 250000, YC - 260000, 1050000, 520000, 'LSTK\n5/31', fill=NAVY, fc=
 lvl_occ = collections.defaultdict(list)
 for k in range(1, 30):
     x = XD(fiso(k))
-    col = RED if k in (1, 2, 6, 7, 10, 14, 15, 18, 19, 21, 24, 26, 28, 29) else ('F28C00' if k in (9, 13, 20, 23, 27) else NAVY)
+    col = RED if k in (2, 6, 7, 10, 14, 15, 18, 19, 21, 24, 26, 28, 29) else ('F28C00' if k in (9, 13, 20, 23, 27) else NAVY)
     box(s4, x - 70000, YC - 70000, 140000, 140000, '', fill='FFFFFF', line=col, shape=MSO_SHAPE.OVAL, lw=28575)
     lab = f"{k:02d} {FT[k-1]}"
     w = tw(lab, 800) + 120000
@@ -556,7 +556,7 @@ box(s4, 220000, YC + 520000, 1960000, 3100000, [[('✓ ', BLUE, True), (t, '0000
 RX = FX1 + 1450000; RW = 39300000 - RX
 box(s4, RX, 1500000, RW, 6300000, '', fill='FFFFFF', line='000000', lw=25400, shape=MSO_SHAPE.FOLDED_CORNER)
 box(s4, RX + 100000, 1560000, RW - 200000, 300000, 'GOLD FEED Review Meeting & Check List', sz=1100, bold=True, fc=NAVY, align='l')
-CL = ['01 Proposal·전략회의 (Risk RM 등록)', '02 Design Code·Criteria 분석', '03·04 KOM·설계외주계약', '06 Risk Workshop (원가 Risk·Opp)',
+CL = ['01 FEED Award·ITB·REM List', '02 Design Code·Criteria 분석', '03·04 KOM·설계외주계약', '06 Risk Workshop (원가 Risk·Opp)',
       '07 공기적정성 검토회의', '08 제공데이터 검증 (~1/15)', '09·13·20·27 초기물량·BM 1·2차·LSTK 물량', '10 사업수행보고 (인허가)',
       '14 U/G 설계 협의 · 15 부지정지 검토', '18 지반자문 · 19 구조자문 회의', '21 Special Protection 검토 (공정·MEG)', '24 Road & Paving 보강 검토',
       '26 3D Model Review (MR0 4/16)', '28 EPC Rollover · 29 Look Back']

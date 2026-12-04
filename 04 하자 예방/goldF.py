@@ -2,8 +2,8 @@
 # MMC GOLD FEED-only activities (FEED L3 Schedule draft 20261203 / OBE Plan R1 20261204)
 # (title, subtitle(| = newline), date label, start iso, 결정, 주관, 참석, 관리, 지반조사, Spec&BM, 성과품 IFA/IFR, 성과품 IFD, L3 Activity)
 SF = [
- ("PROPOSAL·전략회의", "Award 11/27|토목 Risk·RM 등록", "26.11.27", "2026-11-27", "팀장", "팀장", "LE / Engineer / QC",
-  "실무 REM 토목 Risk\nRM System 등록\nRisk Owner 지정", "기존 지반자료 목록화", "-", "-", "-", "MMCMCO0010 (11/27)"),
+ ("FEED AWARD·ITB 검토", "Award 11/27|ITB·Scope·REM List", "26.11.27", "2026-11-27", "팀장", "CIVIL LE", "SUB-LE, ENGINEER",
+  "ITB·Scope 검토\nREM List·TQ", "기존 지반자료 목록화", "-", "-", "-", "MMCMCO0010 (11/27)\nMMCFPM0010A (12/24)"),
  ("DESIGN CODE·CRITERIA 분석", "BEDD·Codes|IFA 12/24", "26.12.24", "2026-12-04", "팀장", "팀장", "LE / Engineer / QC",
   "발주처 규정·HCIS·SBC\n유사 PJT 기준 차이\n적용방안 수립", "BEDD 지반정수 확인", "Criteria 비교표\nDesign Basis", "-", "-", "MMCFPC0020A (12/24)\nMMCFPM0020A (12/24)"),
  ("KOM", "KOM 12/11", "26.12.11", "2026-12-11", "담당임원", "팀장", "LE / Engineer",
