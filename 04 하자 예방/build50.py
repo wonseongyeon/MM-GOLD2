@@ -13,6 +13,16 @@ from pptx.dml.color import RGBColor
 SRC, OUT = sys.argv[1], sys.argv[2]
 prs = pptx.Presentation(SRC)
 s1 = prs.slides[0]
+REF = pptx.Presentation('/tmp/claude-0/r50/t.pptx').slides[0]
+_geo = {(sh.left, sh.top, sh.width, sh.height): sh.name for sh in s1.shapes}
+ALIAS = {}
+for sh in REF.shapes:
+    kk = (sh.left, sh.top, sh.width, sh.height)
+    if kk in _geo: ALIAS[sh.name] = _geo[kk]
+class AD(dict):
+    def __getitem__(self, k): return dict.__getitem__(self, ALIAS.get(k, k))
+_sbn = shp_by_name
+def shp_by_name(sl): return AD(_sbn(sl))
 S1 = shp_by_name(s1)
 T1src = S1['Table 0'].table
 TITLES = [re.sub(r'^\d+\s*', '', T1src.cell(0, k).text.replace('\n', ' ')).strip() for k in range(1, 30)]
@@ -43,8 +53,11 @@ cur = None
 for sh in s1.shapes:
     if sh.name.startswith('Shape') and sh.top == 3072384:
         cur = round((sh.left - 640080) / 1326657) + 1
-    elif cur and sh.has_text_frame and sh.text_frame.text.strip()[:1] in '▲▼' and sh.top >= 3100000 and sh.top < 4400000:
-        INFORM.append((cur, sh.name, sh.text_frame.text.strip()))
+    elif cur and sh.has_text_frame and sh.text_frame.text.strip().startswith('[') and sh.top >= 3100000 and sh.top < 4400000:
+        tag = [t for t in s1.shapes if t.has_text_frame and t.top == sh.top and abs(t.left + t.width - sh.left) < 20000]
+        recv = (not tag) or tag[0].text_frame.text.strip().startswith('▲')
+        lab = sh.text_frame.text.strip()
+        INFORM.append((cur, sh.name, ('▲ ' if recv else '▼ ') + lab, lab))
 # defect count boxes slide 1 -> step, colour, text
 CNT = []
 for n in range(145, 160):
@@ -159,7 +172,7 @@ def place(d, x, w):
         if all(x + w < a or x > b for a, b in occ[(d, row)]):
             occ[(d, row)].append((x, x + w)); return row
     return None
-for k, nm, txt in INFORM:
+for k, nm, txt, _lab in INFORM:
     mdept = re.search(r'\[(.+?)\]', txt); d = mdept.group(1) if mdept else '공정'
     if d not in DEPT: continue
     recv = txt.startswith('▲')
@@ -307,14 +320,15 @@ for k in range(1, 30):
         set_xy(el, x=mk - len(present) * W / 2 + j * W)
         set_fill(el, GCOL[g]); set_tx(el.find(qn('p:txBody')), f"{cnt[g]}건")
 # inform boxes : timing -> GOLD
-for k, nm, txt in INFORM:
+for k, nm, txt, lab in INFORM:
     if 'Plot Plan' in txt and k <= 10: when = 'Freeze 27.02.26'
     elif '기계' in txt and 'V/P' in txt: when = 'OEM Lot 26.12~27.03'
     elif '전기' in txt and 'V/P' in txt: when = 'ECI 27.09'
     else: when = gdate(k).split(' / ')[-1]
-    nt_ = re.sub(r'D[+-][\d·~]+M', when, txt)
-    if len(nt_) > 26: nt_ = re.sub(r'D[+-][\d·~]+M', when.split('~')[0], txt)
-    set_shape_text(S[nm], nt_)
+    nt_ = re.sub(r'D[+-][\d·~]+M', when, lab)
+    if len(nt_) > 24: nt_ = re.sub(r'D[+-][\d·~]+M', when.split('~')[0], lab)
+    if 'Freeze' in nt_: nt_ = nt_.replace(' IFA', '')
+    set_shape_text(dict.__getitem__(S, nm), nt_)
 # main table : add 3 rows
 T0 = S['Table 0'].table; tbl = T0._tbl
 trs = tbl.findall(qn('a:tr'))
