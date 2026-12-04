@@ -315,7 +315,7 @@ for n, g in zip((142, 143, 144), GROUPS):
     set_shape_text(S[f'Text {n}'], g); set_fill(S[f'Text {n}']._element, GCOL[g])
 for k in range(1, 30):
     t, sub, dlab = SF[k-1][0], SF[k-1][1], SF[k-1][2]
-    TLS = {4: 'AS-BUILT 검증', 6: 'RISK·VE', 8: 'PRELIM MTO', 10: '3D MODELING', 16: 'CRITERIA IFD', 20: 'OEM LOT3', 22: '3D MODEL 완료', 24: 'INTERNAL MR', 26: 'MR0·HAZOP', 28: 'IFD·FEED 완료'}
+    TLS = {2: 'CODE·CRITERIA 분석', 4: '설계외주계약', 6: 'RISK WORKSHOP', 8: '제공데이터 검증', 10: '사업수행보고', 12: '3D MODELING', 14: 'U/G 설계 협의', 16: 'OEM LOT2', 18: '지반자문 회의', 20: '2nd BM·COST', 22: 'OEM LOT3', 24: 'ROAD&PAVING 보강', 26: '3D REVIEW (MR0)', 28: 'EPC ROLLOVER'}
     set_shape_text(S[f'Text {27 + 4*(k-1)}'], f"{k:02d} {TLS.get(k, t)}")
     set_shape_text(S[f'Text {28 + 4*(k-1)}'], sub.split('|'))
     set_shape_text(S[f'Text {161 + 2*(k-1)}'], dlab, bold=True)
@@ -407,11 +407,11 @@ for g, (th, tn) in zip(GROUPS, ((266, 267), (268, 269), (270, 271))):
     set_shape_text(S[f'Text {tn}'], [f'다빈도 시점 : {sc[0][0]:02d} ({sc[0][1]}건) · {sc[1][0]:02d} ({sc[1][1]}건)',
                                      f'▶ C/L 고도화 : {cc_[0][0]} · {cc_[1][0]}'])
 set_shape_text(S['Text 272'], '▶ 점검 시점(GOLD FEED Activity)별 하자·L&L 건수')
-PH = [((1, 2, 3, 4, 5, 6, 7, 8), '01~08 착수·BEDD·As-built·Prelim MTO', '26.11~27.01'), ((9, 10, 11), '09~11 Criteria IFA·3D 착수·RFQ', '27.01'),
-      ((12, 13, 14), '12~14 1st BM·U/G·부지정지', '27.01~02'), ((15, 16, 17), '15~17 OEM Lot2·IFD·Plot Plan Freeze', '27.02'),
-      ((18,), '18 구조·지반 자문', '27.02~03'), ((19, 20, 21), '19~21 2nd BM·OEM Lot3·MSD', '27.03'),
-      ((22, 23, 24), '22~24 3D 완료·Class 3·Internal MR', '27.03~04'), ((25,), '25 Civil FEED IFR', '27.04.15'),
-      ((26,), '26 Model Review MR0·HAZOP', '27.04.16'), ((27, 28, 29), '27~29 Final BM·IFD·LSTK', '27.04~05')]
+PH = [((1, 2, 3, 4), '01~04 전략·Code 분석·KOM·외주', '26.11~12'), ((5, 6, 7), '05~07 OEM Lot1·Risk WS·공기적정성', '26.12'),
+      ((8, 9, 10), '08~10 제공데이터·초기물량·사업수행', '27.01'), ((11, 12, 13), '11~13 Criteria IFA·3D 착수·1st BM', '27.01~02'),
+      ((14, 15, 16, 17), '14~17 U/G 협의·부지정지·Plot Plan Freeze', '27.02'), ((18, 19), '18·19 지반자문·구조자문', '27.03'),
+      ((20, 21, 22, 23), '20~23 2nd BM·Special Prot.·Class 3', '27.03'), ((24, 25), '24·25 Road&Paving·Civil IFR', '27.04'),
+      ((26,), '26 3D Model Review (MR0)', '27.04.16'), ((27, 28, 29), '27~29 LSTK 물량·Rollover·Lookback', '27.04~05')]
 rows = []
 for steps, lbl, dd in PH:
     c = collections.Counter(i[2] for i in ITEMS if i[9] in steps)
@@ -508,7 +508,7 @@ box(s4, FX1 + 250000, YC - 260000, 1050000, 520000, 'LSTK\n5/31', fill=NAVY, fc=
 lvl_occ = collections.defaultdict(list)
 for k in range(1, 30):
     x = XD(fiso(k))
-    col = RED if k in (17, 26) else ('F28C00' if k in (8, 12, 19, 23, 27) else NAVY)
+    col = RED if k in (1, 2, 6, 7, 10, 14, 15, 18, 19, 21, 24, 26, 28, 29) else ('F28C00' if k in (9, 13, 20, 23, 27) else NAVY)
     box(s4, x - 70000, YC - 70000, 140000, 140000, '', fill='FFFFFF', line=col, shape=MSO_SHAPE.OVAL, lw=28575)
     lab = f"{k:02d} {FT[k-1]}"
     w = tw(lab, 800) + 120000
@@ -555,11 +555,12 @@ box(s4, 220000, YC + 520000, 1960000, 3100000, [[('✓ ', BLUE, True), (t, '0000
 # right checklist
 RX = FX1 + 1450000; RW = 39300000 - RX
 box(s4, RX, 1500000, RW, 6300000, '', fill='FFFFFF', line='000000', lw=25400, shape=MSO_SHAPE.FOLDED_CORNER)
-box(s4, RX + 100000, 1560000, RW - 200000, 300000, 'GOLD FEED Check List (01~29)', sz=1100, bold=True, fc=NAVY, align='l')
-CL = ['01~03 ITB·BEDD·Code 검토 (~12/24)', '04 As-built 검증 (~1/15)', '05·15·20 OEM Lot1~3 하중 반영', '08·12·19·27 Prelim·1st·2nd·Final BM',
-      '09·16 Criteria IFA 1/29 · IFD 2/26', '13·14 U/G Concept·FGL (Freeze 전)', '17 Plot Plan Freeze 2/26', '18 구조·지반 자문·EPC 조사 계획',
-      '21 Special Protection·MSD 3/15', '10·22·24·26 3D Model → MR0 4/16', '23 Class 3 3/31', '25·28 Civil IFR 4/15 → IFD 5/14', '29 LSTK·Rollover·FEED LL']
-box(s4, RX + 100000, 1900000, RW - 200000, 3200000, [[('✓ ', RED, True), (t, '000000', False)] for t in CL], sz=1000, align='l', anchor='t')
+box(s4, RX + 100000, 1560000, RW - 200000, 300000, 'GOLD FEED Review Meeting & Check List', sz=1100, bold=True, fc=NAVY, align='l')
+CL = ['01 Proposal·전략회의 (Risk RM 등록)', '02 Design Code·Criteria 분석', '03·04 KOM·설계외주계약', '06 Risk Workshop (원가 Risk·Opp)',
+      '07 공기적정성 검토회의', '08 제공데이터 검증 (~1/15)', '09·13·20·27 초기물량·BM 1·2차·LSTK 물량', '10 사업수행보고 (인허가)',
+      '14 U/G 설계 협의 · 15 부지정지 검토', '18 지반자문 · 19 구조자문 회의', '21 Special Protection 검토 (공정·MEG)', '24 Road & Paving 보강 검토',
+      '26 3D Model Review (MR0 4/16)', '28 EPC Rollover · 29 Look Back']
+box(s4, RX + 100000, 1900000, RW - 200000, 3300000, [[('✓ ', RED, True), (t, '000000', False)] for t in CL], sz=950, align='l', anchor='t')
 box(s4, RX + 80000, 5250000, RW - 160000, 2450000, '', line='000000', lw=19050, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
 box(s4, RX + 150000, 5300000, RW - 300000, 280000, f'하자 예방 Check Point (참조 {tot}건)', sz=1000, bold=True, fc=RED, align='l')
 hz = []
